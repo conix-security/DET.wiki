@@ -16,7 +16,7 @@ The exfiltration process is as follows:
 4. File is split into multiple hex encoded chunks
 5. Each chunk is sent through a random exfiltration method (i.e plugin)
 
-It is important to note that each plugin runs on a different thread and that it implements its own sending and receiving functions (see "Plugins" section)
+It is important to note that each plugin runs on a different thread and that it implements its own sending and receiving functions (see [Plugins](https://github.com/conix-security/DET/wiki/Wiki#plugins) section)
 
 Retrieving the file on the server-side is the same as the 5 steps above, but in reverse. Each plugin listens for incoming file chunks:
 1. For each received chunk, send the chunk to the DET framework
@@ -113,3 +113,5 @@ You can import as many modules as you need, in which case you should update the 
 The `send` function is called each time DET chooses the plugin as an exfiltration method for a particular chunk. The parameter data is actually the payload associated with that particular chunk. You can encode in whatever way you want, as long as the `listen` function decodes it before handing it over to DET.
 
 The `listen` function should hand over the received payloads to DET through the `app_exfiltrate.retrieve_data` method. You can log messages on the terminal with the `app_exfiltrate.log_message` method by specifying the log level ('info', 'warning', 'ok', etc.)
+
+Note that the plugin configuration should be added in the configuration file (under `plugins` section) and should have the same name as the Python module (by omitting the extension)
