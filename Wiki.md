@@ -7,7 +7,7 @@ DET is a modular framework to exfiltrate data. It has been designed to make it e
 
 This section aims at explaining the general workflow when exfiltrating a file with DET
 
-![DET exfiltration flow](https://raw.githubusercontent.com/nisay759/misc/master/det_flow.png?token=AKKbbBKEBlDhQ9dhAepjdVZ6yOh4Dw9qks5ZX1xLwA%3D%3D)
+![DET exfiltration flow](http://i.imgur.com/rGoV4Ek.png)
 
 The exfiltration process is as follows:
 1. Reading the file to exfiltrate
